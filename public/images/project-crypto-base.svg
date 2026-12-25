@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="60" y1="12" x2="590" y2="345" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#151D3B"/>
+      <stop offset="1" stop-color="#0B1022"/>
+    </linearGradient>
+    <linearGradient id="line" x1="108" y1="246" x2="458" y2="125" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#45D6C3"/>
+      <stop offset="1" stop-color="#A77CF7"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" rx="24" fill="url(#bg)"/>
+  <rect x="0" y="0" width="76" height="360" fill="#090F20" fill-opacity=".7"/>
+  <circle cx="38" cy="38" r="17" fill="#F4A938"/>
+  <path d="M39 25v26m6-20c0-5-13-5-13 1 0 7 15 1 15 9 0 7-15 8-17 1" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+  <rect x="22" y="88" width="32" height="7" rx="3.5" fill="#8D9BC6" fill-opacity=".75"/>
+  <rect x="22" y="115" width="32" height="7" rx="3.5" fill="#8D9BC6" fill-opacity=".4"/>
+  <rect x="22" y="142" width="32" height="7" rx="3.5" fill="#8D9BC6" fill-opacity=".4"/>
+  <text x="102" y="42" fill="#AEBBE0" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="2">CRYPTO BASE</text>
+  <text x="102" y="73" fill="#FFF" font-family="Arial,sans-serif" font-size="23" font-weight="700">Market overview</text>
+  <rect x="102" y="94" width="354" height="70" rx="13" fill="#FFF" fill-opacity=".06" stroke="#FFF" stroke-opacity=".1"/>
+  <circle cx="128" cy="122" r="14" fill="#F4A938"/>
+  <text x="124" y="127" fill="#FFF" font-family="Arial,sans-serif" font-size="13" font-weight="700">₿</text>
+  <text x="153" y="119" fill="#B2BCD9" font-family="Arial,sans-serif" font-size="10">BITCOIN / BTC</text>
+  <text x="153" y="145" fill="#FFF" font-family="Arial,sans-serif" font-size="21" font-weight="700">$67,420.80</text>
+  <rect x="358" y="118" width="74" height="26" rx="13" fill="#52D1A1" fill-opacity=".15"/>
+  <text x="376" y="135" fill="#72E5B7" font-family="Arial,sans-serif" font-size="11" font-weight="700">+4.28%</text>
+  <rect x="102" y="180" width="354" height="152" rx="14" fill="#FFF" fill-opacity=".045" stroke="#FFF" stroke-opacity=".09"/>
+  <text x="120" y="204" fill="#E9EDFA" font-family="Arial,sans-serif" font-size="11" font-weight="700">BTC / USD</text>
+  <text x="396" y="204" fill="#7F8AAC" font-family="Arial,sans-serif" font-size="9">1D</text>
+  <path d="M120 293H438M120 266H438M120 239H438M120 212H438" stroke="#D7E1FF" stroke-opacity=".08"/>
+  <path d="M121 286 151 279 179 287 207 250 235 262 263 226 292 239 321 212 351 225 380 199 409 208 437 186" stroke="url(#line)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M121 286 151 279 179 287 207 250 235 262 263 226 292 239 321 212 351 225 380 199 409 208 437 186V308H121V286Z" fill="#61D7C5" fill-opacity=".09"/>
+  <rect x="472" y="94" width="130" height="238" rx="15" fill="#FFF" fill-opacity=".06" stroke="#FFF" stroke-opacity=".1"/>
+  <text x="489" y="121" fill="#FFF" font-family="Arial,sans-serif" font-size="12" font-weight="700">Quick trade</text>
+  <text x="489" y="150" fill="#8794B8" font-family="Arial,sans-serif" font-size="9">ASSET</text>
+  <rect x="488" y="158" width="98" height="32" rx="8" fill="#111A32" stroke="#FFF" stroke-opacity=".12"/>
+  <text x="499" y="178" fill="#E8ECF7" font-family="Arial,sans-serif" font-size="10">BTC / USD</text>
+  <text x="489" y="212" fill="#8794B8" font-family="Arial,sans-serif" font-size="9">AMOUNT</text>
+  <rect x="488" y="220" width="98" height="32" rx="8" fill="#111A32" stroke="#FFF" stroke-opacity=".12"/>
+  <text x="499" y="241" fill="#E8ECF7" font-family="Arial,sans-serif" font-size="11">$ 250.00</text>
+  <rect x="488" y="270" width="98" height="35" rx="9" fill="#58DAC9"/>
+  <text x="519" y="292" fill="#10232E" font-family="Arial,sans-serif" font-size="11" font-weight="700">BUY BTC</text>
+</svg>

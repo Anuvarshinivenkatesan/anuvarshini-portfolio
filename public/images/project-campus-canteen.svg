@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="45" y1="15" x2="612" y2="349" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF0D9"/>
+      <stop offset="1" stop-color="#F3DCCB"/>
+    </linearGradient>
+    <linearGradient id="phone" x1="386" y1="35" x2="558" y2="331" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#29223A"/>
+      <stop offset="1" stop-color="#141321"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" rx="24" fill="url(#bg)"/>
+  <circle cx="562" cy="61" r="74" fill="#F36F52" fill-opacity=".12"/>
+  <circle cx="93" cy="307" r="105" fill="#F2A64A" fill-opacity=".12"/>
+  <text x="42" y="59" fill="#9A4838" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="2">CAMPUS CANTEEN</text>
+  <text x="42" y="104" fill="#2D2331" font-family="Arial,sans-serif" font-size="31" font-weight="700">Good food,</text>
+  <text x="42" y="141" fill="#D75C43" font-family="Arial,sans-serif" font-size="31" font-weight="700">zero queue.</text>
+  <text x="42" y="169" fill="#725D65" font-family="Arial,sans-serif" font-size="12">Order ahead. Pick up when it's ready.</text>
+  <rect x="42" y="203" width="128" height="34" rx="17" fill="#E86C50"/>
+  <text x="64" y="225" fill="#FFF" font-family="Arial,sans-serif" font-size="11" font-weight="700">ORDER NOW</text>
+  <rect x="384" y="22" width="178" height="316" rx="28" fill="url(#phone)" stroke="#FFF" stroke-opacity=".64" stroke-width="3"/>
+  <rect x="396" y="42" width="154" height="275" rx="20" fill="#FFF9F0"/>
+  <rect x="439" y="29" width="68" height="7" rx="3.5" fill="#625A6A"/>
+  <text x="412" y="66" fill="#33283A" font-family="Arial,sans-serif" font-size="10" font-weight="700">CANTEEN MENU</text>
+  <text x="412" y="82" fill="#A08075" font-family="Arial,sans-serif" font-size="8">Fresh picks for today</text>
+  <rect x="410" y="95" width="126" height="104" rx="13" fill="#FBE5CF"/>
+  <circle cx="472" cy="142" r="34" fill="#F4B34F"/>
+  <circle cx="472" cy="142" r="25" fill="#9E4F2E"/>
+  <rect x="449" y="134" width="46" height="7" rx="3.5" fill="#FFD776"/>
+  <rect x="451" y="146" width="42" height="6" rx="3" fill="#5A9A5A"/>
+  <path d="M448 130c3-13 44-13 48 0" fill="#F5D883" stroke="#D68D34" stroke-width="2"/>
+  <text x="420" y="180" fill="#31263A" font-family="Arial,sans-serif" font-size="9" font-weight="700">Classic veggie burger</text>
+  <text x="420" y="193" fill="#D75C43" font-family="Arial,sans-serif" font-size="9" font-weight="700">₹120</text>
+  <rect x="410" y="208" width="126" height="47" rx="10" fill="#FFF" stroke="#F0E3D9"/>
+  <circle cx="430" cy="231" r="13" fill="#FBE5CF"/>
+  <path d="M422 231h16m-8-8v16" stroke="#D75C43" stroke-width="2" stroke-linecap="round"/>
+  <text x="451" y="228" fill="#31263A" font-family="Arial,sans-serif" font-size="9" font-weight="700">Masala lemonade</text>
+  <text x="451" y="242" fill="#A08075" font-family="Arial,sans-serif" font-size="8">₹45 · Drinks</text>
+  <rect x="410" y="266" width="126" height="34" rx="10" fill="#E86C50"/>
+  <text x="437" y="288" fill="#FFF" font-family="Arial,sans-serif" font-size="9" font-weight="700">VIEW BASKET · 1</text>
+  <circle cx="247" cy="277" r="33" fill="#F2A64A" fill-opacity=".2"/>
+  <path d="M228 277h38m-31-10c4-12 20-12 24 0m-22 14c4 8 16 8 20 0" stroke="#C87937" stroke-width="3" stroke-linecap="round"/>
+</svg>

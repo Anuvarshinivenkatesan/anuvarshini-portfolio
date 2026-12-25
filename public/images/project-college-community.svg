@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="28" y1="12" x2="606" y2="354" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2B1A43"/>
+      <stop offset="1" stop-color="#101421"/>
+    </linearGradient>
+    <linearGradient id="card" x1="104" y1="106" x2="596" y2="318" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#34234C"/>
+      <stop offset="1" stop-color="#201C33"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" rx="24" fill="url(#bg)"/>
+  <rect x="0" y="0" width="76" height="360" fill="#120C1D" fill-opacity=".7"/>
+  <circle cx="38" cy="40" r="16" fill="#58DAC9" fill-opacity=".9"/>
+  <path d="M30 42c0-5 4-9 8-9s8 4 8 9v4H30v-4Zm-3 10c0-3 3-5 6-5h10c3 0 6 2 6 5v2H27v-2Z" fill="#14313A"/>
+  <rect x="22" y="88" width="32" height="7" rx="3.5" fill="#D9C8FF" fill-opacity=".78"/>
+  <rect x="22" y="115" width="32" height="7" rx="3.5" fill="#8D7BA8" fill-opacity=".45"/>
+  <rect x="22" y="142" width="32" height="7" rx="3.5" fill="#8D7BA8" fill-opacity=".45"/>
+  <text x="102" y="42" fill="#D9C8FF" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="2">CAMPUS COMMUNITY</text>
+  <text x="102" y="72" fill="#FFF" font-family="Arial,sans-serif" font-size="23" font-weight="700">Your campus, connected</text>
+  <rect x="102" y="94" width="317" height="238" rx="15" fill="url(#card)" stroke="#FFF" stroke-opacity=".1"/>
+  <circle cx="130" cy="123" r="15" fill="#A77CF7" fill-opacity=".68"/>
+  <text x="155" y="120" fill="#F4EFFF" font-family="Arial,sans-serif" font-size="10" font-weight="700">Student community</text>
+  <text x="155" y="136" fill="#AFA2C5" font-family="Arial,sans-serif" font-size="9">Today · Campus life</text>
+  <rect x="121" y="153" width="278" height="84" rx="11" fill="#58DAC9" fill-opacity=".12"/>
+  <path d="M148 214c14-36 36-42 57-12 16-24 34-29 57-4 20-20 39-15 59 16" stroke="#A7F1E4" stroke-opacity=".85" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="176" cy="185" r="7" fill="#A77CF7"/>
+  <circle cx="258" cy="197" r="6" fill="#F2B75D"/>
+  <circle cx="320" cy="189" r="8" fill="#58DAC9"/>
+  <text x="122" y="261" fill="#F4EFFF" font-family="Arial,sans-serif" font-size="11" font-weight="700">Design club meetup this Friday!</text>
+  <text x="122" y="280" fill="#B6A5D6" font-family="Arial,sans-serif" font-size="9">Share ideas, meet the team, and build something together.</text>
+  <path d="M122 299H399" stroke="#FFF" stroke-opacity=".1"/>
+  <text x="122" y="318" fill="#A9F8ED" font-family="Arial,sans-serif" font-size="9" font-weight="700">♡  24 likes     ◯  8 comments</text>
+  <rect x="438" y="94" width="164" height="238" rx="15" fill="#FFF" fill-opacity=".06" stroke="#FFF" stroke-opacity=".1"/>
+  <text x="456" y="121" fill="#FFF" font-family="Arial,sans-serif" font-size="12" font-weight="700">Coming up</text>
+  <rect x="456" y="139" width="128" height="76" rx="10" fill="#A77CF7" fill-opacity=".16"/>
+  <text x="470" y="162" fill="#D9C8FF" font-family="Arial,sans-serif" font-size="9" font-weight="700">18 JUN</text>
+  <text x="470" y="182" fill="#FFF" font-family="Arial,sans-serif" font-size="10" font-weight="700">AI Study Circle</text>
+  <text x="470" y="199" fill="#B6A5D6" font-family="Arial,sans-serif" font-size="9">Library · 3:30 PM</text>
+  <text x="456" y="247" fill="#B6A5D6" font-family="Arial,sans-serif" font-size="9" font-weight="700">ACTIVE GROUPS</text>
+  <circle cx="466" cy="273" r="8" fill="#58DAC9" fill-opacity=".75"/>
+  <text x="483" y="277" fill="#EDE7F8" font-family="Arial,sans-serif" font-size="10">Tech Society</text>
+  <circle cx="466" cy="302" r="8" fill="#F2B75D" fill-opacity=".85"/>
+  <text x="483" y="306" fill="#EDE7F8" font-family="Arial,sans-serif" font-size="10">Photography</text>
+</svg>

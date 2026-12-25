@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>AI in Education Dashboard Demo</title>
+ <style>
+  :root { color-scheme:light; --ink:#24243a; --muted:#73758b; --line:#e8e8f1; --surface:#f6f6fb; --card:#fff; --purple:#7357e8; --purple-soft:#f0edff; --green:#168c69; --amber:#b7791f; --red:#c24962; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--surface); color:var(--ink); font:13px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; }
+  a { color:inherit; text-decoration:none; }
+  .app { min-height:100vh; display:grid; grid-template-columns:168px minmax(0,1fr); }
+  .sidebar { position:sticky; top:0; height:100vh; display:flex; flex-direction:column; padding:20px 12px; background:var(--card); border-right:1px solid var(--line); }
+  .brand { display:flex; align-items:center; gap:9px; margin:0 0 28px 4px; font-size:14px; font-weight:750; letter-spacing:-.03em; }
+  .brand-mark { display:grid; place-items:center; width:32px; height:32px; border-radius:10px; background:linear-gradient(135deg,#8065f1,#b47cf2); color:white; font-size:11px; }
+  .brand > span:last-child { color:var(--ink); }
+  .brand > span:last-child span { color:var(--purple); }
+  .nav-label { padding:0 9px; margin:0 0 8px; color:#a0a0b0; font-size:9px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+  nav { display:grid; gap:5px; }
+  nav a { display:flex; align-items:center; gap:9px; padding:9px; border-radius:9px; color:var(--muted); font-size:11px; font-weight:600; transition:background .2s,color .2s; }
+  nav a:hover, nav a.active { background:var(--purple-soft); color:var(--purple); }
+  nav a span { display:grid; place-items:center; width:17px; font-size:14px; }
+  .workspace { margin-top:auto; padding:10px; border:1px solid var(--line); border-radius:11px; color:var(--muted); font-size:9px; }
+  .workspace strong { display:block; margin-bottom:3px; color:var(--ink); font-size:10px; }
+  main { min-width:0; padding:22px 22px 28px; }
+  .topbar { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; margin-bottom:16px; }
+  .eyebrow { margin:0 0 3px; color:var(--purple); font-size:9px; font-weight:750; letter-spacing:.1em; text-transform:uppercase; }
+  h1 { margin:0; font-size:21px; line-height:1.2; letter-spacing:-.04em; }
+  .subhead { margin:5px 0 0; color:var(--muted); font-size:10px; }
+  .filters { display:flex; align-items:center; justify-content:flex-end; gap:8px; flex-wrap:wrap; }
+  .demo-badge { padding:5px 8px; border:1px solid #dfd9ff; border-radius:99px; background:var(--purple-soft); color:var(--purple); font-size:9px; font-weight:700; white-space:nowrap; }
+  label { display:grid; gap:3px; color:var(--muted); font-size:8px; font-weight:650; }
+  select { min-width:104px; padding:6px 24px 6px 8px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); font:inherit; font-size:9px; }
+  select:focus-visible, a:focus-visible { outline:3px solid #c9bdff; outline-offset:2px; }
+  .metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:12px; }
+  .metric, .panel { min-width:0; border:1px solid var(--line); border-radius:13px; background:var(--card); box-shadow:0 3px 14px rgba(39,31,85,.035); }
+  .metric { padding:12px; }
+  .metric-top { display:flex; align-items:center; justify-content:space-between; gap:7px; color:var(--muted); font-size:9px; font-weight:600; }
+  .metric-icon { display:grid; place-items:center; flex:0 0 25px; height:25px; border-radius:8px; background:var(--purple-soft); color:var(--purple); font-size:11px; }
+  .metric strong { display:block; margin-top:8px; font-size:21px; line-height:1; letter-spacing:-.04em; }
+  .metric-foot { margin-top:7px; color:var(--muted); font-size:8px; }
+  .positive { color:var(--green); font-weight:700; }
+  .attention { color:var(--amber); font-weight:700; }
+  .visual-grid { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(210px,1fr); gap:12px; margin-bottom:12px; }
+  .panel { padding:14px; }
+  .panel-head { display:flex; align-items:flex-start; justify-content:space-between; gap:9px; margin-bottom:10px; }
+  h2 { margin:0; font-size:12px; letter-spacing:-.02em; }
+  .panel-note { margin:3px 0 0; color:var(--muted); font-size:9px; }
+  .legend { display:flex; align-items:center; gap:5px; color:var(--muted); font-size:8px; white-space:nowrap; }
+  .legend i { width:8px; height:8px; border-radius:50%; background:var(--purple); }
+  .chart { display:block; width:100%; height:auto; }
+  .gridline { stroke:#eeeeF5; stroke-width:1; }
+  .chart-line { fill:none; stroke:var(--purple); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+  .chart-dot { fill:#fff; stroke:var(--purple); stroke-width:2.5; }
+  .axis-labels { display:flex; justify-content:space-between; margin:0 3px; color:#9999aa; font-size:8px; }
+  .donut-layout { display:flex; align-items:center; justify-content:center; gap:16px; min-height:124px; }
+  .donut { position:relative; width:104px; height:104px; flex:0 0 104px; border-radius:50%; }
+  .donut-center { position:absolute; inset:21px; display:grid; place-content:center; border-radius:50%; background:var(--card); text-align:center; }
+  .donut-center strong { font-size:19px; line-height:1; }
+  .donut-center small { margin-top:3px; color:var(--muted); font-size:8px; }
+  .legend-list { display:grid; gap:8px; min-width:0; }
+  .legend-row { display:grid; grid-template-columns:8px minmax(0,1fr) auto; align-items:center; gap:6px; color:var(--muted); font-size:8px; }
+  .legend-row i { width:7px; height:7px; border-radius:50%; }
+  .legend-row strong { color:var(--ink); font-size:9px; }
+  .bottom-grid { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:12px; margin-bottom:12px; }
+  .bar-list { display:grid; gap:10px; }
+  .bar-row { display:grid; grid-template-columns:minmax(88px,.85fr) minmax(60px,1.5fr) 34px; align-items:center; gap:8px; font-size:9px; }
+  .bar-label { overflow:hidden; color:var(--muted); text-overflow:ellipsis; white-space:nowrap; }
+  .bar-track { height:7px; overflow:hidden; border-radius:99px; background:#eeedf5; }
+  .bar-track span { display:block; height:100%; border-radius:inherit; background:linear-gradient(90deg,#8065f1,#b47cf2); }
+  .bar-value { color:var(--ink); font-size:8px; font-weight:700; text-align:right; }
+  .insight-label { display:inline-flex; align-items:center; gap:6px; color:var(--purple); font-size:9px; font-weight:750; letter-spacing:.06em; text-transform:uppercase; }
+  .spark { display:grid; place-items:center; width:23px; height:23px; border-radius:8px; background:var(--purple-soft); font-size:12px; }
+  .insight-box { padding:10px 0; border-top:1px solid var(--line); }
+  .insight-title { display:flex; align-items:center; gap:7px; margin-bottom:4px; font-size:10px; font-weight:700; }
+  .status-dot { width:7px; height:7px; flex:0 0 7px; border-radius:50%; background:#e9a23b; }
+  .insight-box p { margin:0; color:var(--muted); font-size:9px; line-height:1.55; }
+  .learner-panel { margin-bottom:12px; }
+  .table-wrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:9px; text-align:left; white-space:nowrap; }
+  th { padding:7px 8px; color:#9394a7; font-size:8px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; }
+  td { padding:8px; border-top:1px solid #f0f0f5; }
+  .learner-id { color:var(--purple); font-weight:750; }
+  .pill { display:inline-block; padding:3px 7px; border-radius:99px; background:#fff0f1; color:var(--red); font-size:8px; font-weight:750; }
+  .pill.monitor { background:#fff5e2; color:var(--amber); }
+  .pill.track { background:#e8f7f1; color:var(--green); }
+  .data-notes { display:flex; justify-content:space-between; gap:12px; padding:10px 12px; border:1px solid var(--line); border-radius:11px; background:#fff; color:var(--muted); font-size:8px; }
+  .data-notes strong { color:var(--ink); }
+  .error { color:var(--red); font-weight:700; }
+  @media (max-width:900px) {
+   .metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+   .visual-grid, .bottom-grid { grid-template-columns:1fr; }
+  }
+  @media (max-width:620px) {
+   .app { grid-template-columns:minmax(0,1fr); }
+   .sidebar { position:static; height:auto; flex-direction:row; align-items:center; gap:10px; padding:9px 12px; border-right:0; border-bottom:1px solid var(--line); }
+   .brand { flex:0 0 auto; margin:0; font-size:12px; }
+   .brand-mark { width:28px; height:28px; }
+   .nav-label, .workspace { display:none; }
+   nav { display:flex; min-width:0; gap:2px; overflow-x:auto; }
+   nav a { flex:0 0 auto; padding:7px; font-size:9px; }
+   nav a span { display:none; }
+   main { padding:16px 12px 22px; }
+   .topbar { flex-direction:column; gap:10px; }
+   .filters { width:100%; justify-content:flex-start; }
+   .data-notes { flex-direction:column; }
+  }
+  @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; } }
+ </style>
+</head>
+<body>
+ <div class="app">
+  <aside class="sidebar">
+   <div class="brand"><span class="brand-mark">AI</span><span>Edu<span>Pulse</span></span></div>
+   <div class="nav-label">Workspace</div>
+   <nav aria-label="Dashboard sections">
+    <a class="active" href="#overview"><span aria-hidden="true">◈</span>Overview</a>
+    <a href="#courses"><span aria-hidden="true">▤</span>Courses</a>
+    <a href="#learners"><span aria-hidden="true">♙</span>Learners</a>
+    <a href="#insights"><span aria-hidden="true">✧</span>AI insights</a>
+   </nav>
+   <div class="workspace"><strong>Demo workspace</strong>Sample learning analytics</div>
+  </aside>
+  <main id="overview">
+   <header class="topbar">
+    <div>
+     <p class="eyebrow">AI application · early learner support</p>
+     <h1>Education dashboard</h1>
+     <p class="subhead">Use learning activity signals to spot disengagement and guide timely support.</p>
+    </div>
+    <div class="filters">
+     <span class="demo-badge">Synthetic demo dataset</span>
+     <label>Course
+      <select id="course-filter" aria-label="Filter dashboard by course">
+       <option value="all">All courses</option>
+       <option value="Mathematics">Mathematics</option>
+       <option value="Biology">Biology</option>
+       <option value="Data Science">Data Science</option>
+      </select>
+     </label>
+     <label>Trend window
+      <select id="window-filter" aria-label="Select engagement trend window">
+       <option value="4">4 weeks</option>
+       <option value="8" selected>8 weeks</option>
+      </select>
+     </label>
+    </div>
+   </header>
+   <section class="metrics" aria-label="Learning overview metrics" aria-live="polite">
+    <article class="metric"><div class="metric-top"><span>Active learners</span><span class="metric-icon">◎</span></div><strong id="metric-learners">--</strong><div class="metric-foot">in the selected course cohort</div></article>
+    <article class="metric"><div class="metric-top"><span>Avg. completion</span><span class="metric-icon">✓</span></div><strong id="metric-completion">--</strong><div class="metric-foot">course progress to date</div></article>
+    <article class="metric"><div class="metric-top"><span>Avg. engagement</span><span class="metric-icon">↗</span></div><strong id="metric-engagement">--</strong><div class="metric-foot">over selected trend window</div></article>
+    <article class="metric"><div class="metric-top"><span>High support signal</span><span class="metric-icon">!</span></div><strong id="metric-risk">--</strong><div class="metric-foot">learners to review with care</div></article>
+   </section>
+   <section class="visual-grid">
+    <article class="panel">
+     <div class="panel-head"><div><h2>Engagement trend</h2><p class="panel-note">Weekly cohort average · select a course or time window</p></div><span class="legend"><i></i>Engagement</span></div>
+     <svg class="chart" viewBox="0 0 600 190" role="img" aria-label="Line chart of weekly learner engagement">
+      <line class="gridline" x1="28" y1="25" x2="585" y2="25"/><line class="gridline" x1="28" y1="70" x2="585" y2="70"/><line class="gridline" x1="28" y1="115" x2="585" y2="115"/><line class="gridline" x1="28" y1="160" x2="585" y2="160"/>
+      <polygon id="engagement-area" fill="url(#engagement-fill)" points="28,110 107,100 186,90 265,95 344,75 423,78 502,60 585,55 585,175 28,175"/>
+      <polyline id="engagement-line" class="chart-line" points="28,110 107,100 186,90 265,95 344,75 423,78 502,60 585,55"/>
+      <g id="engagement-dots"></g>
+      <defs><linearGradient id="engagement-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8065f1" stop-opacity=".18"/><stop offset="1" stop-color="#8065f1" stop-opacity="0"/></linearGradient></defs>
+     </svg>
+     <div class="axis-labels"><span id="week-start">W1</span><span id="week-middle">W4</span><span id="week-end">W8</span></div>
+    </article>
+    <article class="panel">
+     <div class="panel-head"><div><h2>Learner support signals</h2><p class="panel-note">Transparent prototype risk bands</p></div></div>
+     <div class="donut-layout">
+      <div class="donut" id="risk-donut" role="img" aria-label="Learner support signal breakdown">
+       <div class="donut-center"><strong id="donut-total">--</strong><small>learners</small></div>
+      </div>
+      <div class="legend-list">
+       <div class="legend-row"><i style="background:var(--red)"></i><span>High support</span><strong id="risk-high">--</strong></div>
+       <div class="legend-row"><i style="background:var(--amber)"></i><span>Monitor</span><strong id="risk-monitor">--</strong></div>
+       <div class="legend-row"><i style="background:var(--green)"></i><span>On track</span><strong id="risk-track">--</strong></div>
+      </div>
+     </div>
+    </article>
+   </section>
+   <section class="bottom-grid">
+    <article class="panel" id="courses">
+     <div class="panel-head"><div><h2>Completion by course</h2><p class="panel-note">Average learner progress</p></div></div>
+     <div class="bar-list" id="course-bars" role="img" aria-label="Bar chart of average course completion"></div>
+    </article>
+    <article class="panel" id="insights">
+     <div class="panel-head"><div><span class="insight-label"><span class="spark">✦</span>AI-assisted insights</span><p class="panel-note">Signals translated into educator actions</p></div></div>
+     <div class="insight-box"><div class="insight-title"><span class="status-dot"></span><span id="support-title">Early support opportunity</span></div><p id="support-insight">Loading prepared learner data…</p></div>
+     <div class="insight-box"><div class="insight-title"><span class="status-dot" style="background:#8065f1"></span>Course opportunity</div><p id="course-insight">Loading course summaries…</p></div>
+    </article>
+   </section>
+   <section class="panel learner-panel" id="learners">
+    <div class="panel-head"><div><h2>Learner review list</h2><p class="panel-note">Pseudonymous records; use signals to guide, not replace, educator judgement.</p></div>
+     <label>Support band
+      <select id="risk-filter" aria-label="Filter learners by support band">
+       <option value="all">All bands</option>
+       <option value="high">High support</option>
+       <option value="monitor">Monitor</option>
+       <option value="track">On track</option>
+      </select>
+     </label>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>Learner</th><th>Course</th><th>Completion</th><th>Quiz avg.</th><th>Inactive days</th><th>Support signal</th></tr></thead><tbody id="learner-rows"><tr><td colspan="6">Loading dataset…</td></tr></tbody></table></div>
+    <p class="panel-note" id="learner-count" aria-live="polite"></p>
+   </section>
+   <div class="data-notes"><span id="data-status">Loading prepared dataset…</span><span><strong>AI use:</strong> early disengagement screening and suggested personalized support.</span></div>
+   <p class="panel-note" style="text-align:right;margin-top:8px">Illustrative rule-based score only — not a trained or validated predictive model.</p>
+  </main>
+ </div>
+ <script>
+  const requiredHeaders = ["learner_id", "course", "completion_pct", "quiz_average", "days_inactive", "study_hours", "engagement_w1", "engagement_w2", "engagement_w3", "engagement_w4", "engagement_w5", "engagement_w6", "engagement_w7", "engagement_w8"];
+  const courseFilter = document.getElementById("course-filter");
+  const windowFilter = document.getElementById("window-filter");
+  const riskFilter = document.getElementById("risk-filter");
+  let learners = [];
+
+  function prepareDataset(csv) {
+   const rows = csv.trim().split(/\r?\n/).map(row => row.split(",").map(value => value.trim()));
+   const headers = rows.shift();
+   if (!headers || requiredHeaders.some(header => !headers.includes(header))) throw new Error("The learner dataset is missing required columns.");
+   const indexes = Object.fromEntries(requiredHeaders.map(header => [header, headers.indexOf(header)]));
+   const seen = new Set();
+   let excluded = 0;
+   const cleaned = [];
+   rows.forEach(row => {
+    const id = row[indexes.learner_id];
+    if (!id || seen.has(id)) { excluded++; return; }
+    seen.add(id);
+    const values = requiredHeaders.slice(2).map(header => Number(row[indexes[header]]));
+    const [completion, quiz, inactive, studyHours, ...engagement] = values;
+    if (row.length !== headers.length || !["Mathematics", "Biology", "Data Science"].includes(row[indexes.course]) ||
+        values.some(value => !Number.isFinite(value)) ||
+        [completion, quiz, ...engagement].some(value => value < 0 || value > 100) ||
+        inactive < 0 || studyHours < 0 || studyHours > 24) { excluded++; return; }
+    const currentEngagement = engagement[engagement.length - 1];
+    const decline = Math.max(0, engagement[0] - currentEngagement);
+    const riskScore = (100 - currentEngagement) * .28 + (100 - completion) * .23 +
+      (100 - quiz) * .19 + Math.min(inactive, 21) / 21 * 100 * .15 + Math.min(decline, 40) / 40 * 100 * .15;
+    const band = riskScore >= 55 ? "high" : riskScore >= 35 ? "monitor" : "track";
+    cleaned.push({
+     id, course:row[indexes.course], completion, quiz, inactive, studyHours, engagement,
+     riskScore, band
+    });
+   });
+   return {cleaned, excluded};
+  }
+
+  function average(items, selector) {
+   return items.length ? items.reduce((sum, item) => sum + selector(item), 0) / items.length : 0;
+  }
+
+  function drawLine(series) {
+   const points = series.map((value, index) => `${28 + index * (557 / Math.max(1, series.length - 1))},${160 - value * 1.25}`);
+   const line = document.getElementById("engagement-line");
+   const area = document.getElementById("engagement-area");
+   line.setAttribute("points", points.join(" "));
+   area.setAttribute("points", `${points.join(" ")} 585,175 28,175`);
+   const dots = document.getElementById("engagement-dots");
+   dots.replaceChildren(...series.map((value, index) => {
+    const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    dot.setAttribute("class", "chart-dot");
+    dot.setAttribute("cx", String(28 + index * (557 / Math.max(1, series.length - 1))));
+    dot.setAttribute("cy", String(160 - value * 1.25));
+    dot.setAttribute("r", "4");
+    return dot;
+   }));
+   const offset = 8 - series.length;
+   document.getElementById("week-start").textContent = `W${offset + 1}`;
+   document.getElementById("week-middle").textContent = `W${offset + Math.ceil(series.length / 2)}`;
+   document.getElementById("week-end").textContent = "Latest";
+  }
+
+  function renderBars(items) {
+   const container = document.getElementById("course-bars");
+   const courses = [...new Set(items.map(item => item.course))];
+   container.replaceChildren(...courses.map(course => {
+    const group = items.filter(item => item.course === course);
+    const completion = Math.round(average(group, item => item.completion));
+    const row = document.createElement("div");
+    row.className = "bar-row";
+    const label = document.createElement("span");
+    label.className = "bar-label";
+    label.textContent = course;
+    const track = document.createElement("div");
+    track.className = "bar-track";
+    track.setAttribute("aria-hidden", "true");
+    const fill = document.createElement("span");
+    fill.style.width = `${completion}%`;
+    track.appendChild(fill);
+    const value = document.createElement("strong");
+    value.className = "bar-value";
+    value.textContent = `${completion}%`;
+    row.append(label, track, value);
+    return row;
+   }));
+  }
+
+  function renderDonut(items) {
+   const counts = {high:0, monitor:0, track:0};
+   items.forEach(item => counts[item.band]++);
+   const total = items.length;
+   const highEnd = total ? counts.high / total * 100 : 0;
+   const monitorEnd = total ? highEnd + counts.monitor / total * 100 : highEnd;
+   const donut = document.getElementById("risk-donut");
+   donut.style.background = total
+    ? `conic-gradient(var(--red) 0% ${highEnd}%, var(--amber) ${highEnd}% ${monitorEnd}%, var(--green) ${monitorEnd}% 100%)`
+    : "var(--line)";
+   donut.setAttribute("aria-label", `${counts.high} high support, ${counts.monitor} monitor, ${counts.track} on track`);
+   document.getElementById("donut-total").textContent = String(total);
+   document.getElementById("risk-high").textContent = String(counts.high);
+   document.getElementById("risk-monitor").textContent = String(counts.monitor);
+   document.getElementById("risk-track").textContent = String(counts.track);
+  }
+
+  function renderLearnerTable(items) {
+   const selectedBand = riskFilter.value;
+   const matches = items.filter(item => selectedBand === "all" || item.band === selectedBand)
+    .sort((a, b) => b.riskScore - a.riskScore);
+   const body = document.getElementById("learner-rows");
+   if (!matches.length) {
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+    cell.colSpan = 6;
+    cell.textContent = "No learner records match these filters.";
+    row.appendChild(cell);
+    body.replaceChildren(row);
+   } else {
+    body.replaceChildren(...matches.map(item => {
+     const row = document.createElement("tr");
+     const values = [item.id, item.course, `${Math.round(item.completion)}%`, `${Math.round(item.quiz)}%`, String(item.inactive)];
+     values.forEach((value, index) => {
+      const cell = document.createElement("td");
+      cell.textContent = value;
+      if (index === 0) cell.className = "learner-id";
+      row.appendChild(cell);
+     });
+     const statusCell = document.createElement("td");
+     const status = document.createElement("span");
+     status.className = `pill ${item.band}`;
+     status.textContent = item.band === "high" ? "High support" : item.band === "monitor" ? "Monitor" : "On track";
+     statusCell.appendChild(status);
+     row.appendChild(statusCell);
+     return row;
+    }));
+   }
+   document.getElementById("learner-count").textContent = `Showing ${matches.length} of ${items.length} learners in this course cohort.`;
+  }
+
+  function render() {
+   const selectedCourse = courseFilter.value;
+   const cohort = learners.filter(item => selectedCourse === "all" || item.course === selectedCourse);
+   const windowSize = Number(windowFilter.value);
+   const firstWeek = 8 - windowSize;
+   const weeklyAverages = Array.from({length:windowSize}, (_, week) =>
+    average(cohort, item => item.engagement[firstWeek + week]));
+   const counts = {high:0, monitor:0, track:0};
+   cohort.forEach(item => counts[item.band]++);
+   document.getElementById("metric-learners").textContent = String(cohort.length);
+   document.getElementById("metric-completion").textContent = `${Math.round(average(cohort, item => item.completion))}%`;
+   document.getElementById("metric-engagement").textContent = `${Math.round(average(cohort, item => average(item.engagement.slice(firstWeek), value => value)))}%`;
+   document.getElementById("metric-risk").textContent = String(counts.high);
+   drawLine(weeklyAverages);
+   renderDonut(cohort);
+   renderBars(cohort);
+   renderLearnerTable(cohort);
+   const flagged = counts.high + counts.monitor;
+   document.getElementById("support-title").textContent = `${flagged} learner${flagged === 1 ? "" : "s"} may benefit from support`;
+   document.getElementById("support-insight").textContent = flagged
+    ? `${counts.high} high and ${counts.monitor} monitor signals in this cohort. Review declining engagement, completion, quiz averages, and recent inactivity before offering a check-in or targeted practice.`
+    : "No elevated demo risk signals in this cohort. Continue monitoring engagement and progress over time.";
+   const completionByCourse = [...new Set(cohort.map(item => item.course))]
+    .map(course => ({course, value:average(cohort.filter(item => item.course === course), item => item.completion)}))
+    .sort((a, b) => a.value - b.value);
+   const lowest = completionByCourse[0];
+   document.getElementById("course-insight").textContent = lowest
+    ? `${lowest.course} has the lowest average completion in the current selection (${Math.round(lowest.value)}%). Consider reviewing pacing and offering a short, tailored practice activity.`
+    : "Choose a course to see a course-specific learning insight.";
+  }
+
+  courseFilter.addEventListener("change", render);
+  windowFilter.addEventListener("change", render);
+  riskFilter.addEventListener("change", render);
+
+  async function loadDataset() {
+   const status = document.getElementById("data-status");
+   try {
+    const response = await fetch("./learner-analytics.csv");
+    if (!response.ok) throw new Error(`Dataset request failed with HTTP ${response.status}.`);
+    const result = prepareDataset(await response.text());
+    learners = result.cleaned;
+    if (!learners.length) throw new Error("No valid learner records were found in the dataset.");
+    status.innerHTML = `<strong>${learners.length} clean pseudonymous records</strong> · ${result.excluded} duplicate, incomplete, or out-of-range rows excluded · 8 weekly engagement observations`;
+    render();
+   } catch (error) {
+    console.error("Could not prepare the education dashboard dataset:", error);
+    status.innerHTML = '<span class="error">Dashboard data could not be loaded. Refresh the page and try again.</span>';
+    document.getElementById("learner-rows").innerHTML = '<tr><td colspan="6" class="error">Learner data unavailable.</td></tr>';
+   }
+  }
+  loadDataset();
+ </script>
+</body>
+</html>
